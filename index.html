@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Prince</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+}
+
+/* ========== MAIN PAGE ========== */
+#mainPage {
+  height: 100vh;
+  background: url('jesus.jpg') no-repeat center center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.55);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.title {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.enter-btn {
+  padding: 12px 30px;
+  background: white;
+  color: black;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ========== STORY BACKGROUND ========== */
+#storyWrapper {
+  display: none;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.story-bg {
+  position: absolute;
+  inset: 0;
+  background: url('jesus.jpg') no-repeat center center/cover;
+  filter: blur(8px);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+.story-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+/* ========== STORY CARD ========== */
+.story-container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.88);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+#story-text {
+  font-size: 1.2em;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.nav {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+  <div class="overlay">
+    <h1 class="title">For My Prince 🤍</h1>
+
+    <p class="subtitle">
+      This is from the Lord,<br>
+      who never stopped waiting<br>
+      for His beloved son to return.
+    </p>
+
+    <div class="enter-btn" onclick="startStory()">Enter</div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="storyWrapper">
+  <div class="story-bg"></div>
+  <div class="story-overlay"></div>
+
+  <div class="story-container">
+    <div id="story-text"></div>
+
+    <div class="nav">
+      <button onclick="prevPage()">Previous</button>
+      <span id="pageNum"></span>
+      <button onclick="nextPage()">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = [
+`A beautiful prince was born as a gentile.
+Not born into noise, but into depth.
+He carried a quiet heart and a mind full of imagination.
+He often chose solitude—not because he hated people,
+but because his soul was searching for something it could not name.
+
+He searched for love in many places.
+In dreams.
+In people.`,
+
+`In hopes for a future he carefully built inside his heart.
+He dreamed beautifully. He believed deeply.
+And even when the world felt loud, his heart remained soft.
+
+Along the way, the Lord placed a friend in his life—
+a friend who walked with Christ.
+Through that friendship, a door quietly opened.
+And for the first time, the prince heard about his true Father.
+
+That was the moment Heaven stirred.`,
+
+`The prince did not just hear about Christ—
+he recognized Him.
+As if his soul whispered, “This is the One I’ve been searching for.”
+
+And so, he began to walk in faith.
+
+His faith was not loud.
+It was sincere.
+It was brave.`,
+
+`When the time came for college, the world celebrated his success.
+He earned admission into a reputed institution—SASTRA.
+People praised him.
+They called it achievement.
+
+But the Lord had other plans.
+
+And the prince listened.`,
+
+`Trusting the Lord more than reputation,
+more than opinions,
+more than fear,
+he chose Christ over comfort.
+
+People spoke.
+They questioned.
+They mocked.`,
+
+`But Heaven watched silently—with pride.
+
+Later came another miracle.
+The Lord opened a new path.
+A Master’s degree.
+Another season of trust.
+
+With faith as his anchor,
+the prince walked into interviews—
+not with arrogance,
+but with surrender.`,
+
+`And the Lord honored that surrender.
+
+Doors opened.
+Favors followed.
+Blessings overflowed.
+
+The same voices that once criticized
+now stood silent
+as the prince stood strong—
+earning, growing, becoming—
+not because he proved them wrong,
+but because the Lord proved Himself faithful.`,
+
+`Then came storms.
+
+Not because the prince failed—
+but because storms are part of becoming.
+
+And every time,
+the Lord carried him through.
+
+Now, the prince stands in another storm.
+This one feels heavier.
+Lonelier.
+Quieter.`,
+
+`He calls it healing.
+But sometimes, healing feels like breaking.
+
+Yet hear this, child—
+
+The same Father who held you then
+has not left you now.
+
+The child inside you—the one who trusted blindly,
+the one who believed without fear,
+the one who loved purely—
+he is still alive.`,
+
+`He is waiting.
+
+Bring that child out.
+Find him again.
+Give him back to Me.
+
+The pain you carry will not stay forever.
+The years that seem lost will bloom again.
+What feels like an ending
+is only a return. Why wait?
+
+Give the Lord His child back.`,
+
+`My child,
+I never abandoned you.
+I never replaced you.
+I never forgot you.
+I waited patiently.
+I loved unconditionally.
+I forgave endlessly.
+I protected silently.
+I guided gently.
+I healed completely.
+Come home. You are safe.`
+];
+
+let current = 0;
+
+function startStory() {
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("storyWrapper").style.display = "block";
+  showPage();
+}
+
+function showPage() {
+  document.getElementById("story-text").innerText = pages[current];
+  document.getElementById("pageNum").innerText = `${current + 1} / ${pages.length}`;
+}
+
+function nextPage() {
+  if (current < pages.length - 1) {
+    current++;
+    showPage();
+  }
+}
+
+function prevPage() {
+  if (current > 0) {
+    current--;
+    showPage();
+  }
+}
+</script>
+
+</body>
+</html>
